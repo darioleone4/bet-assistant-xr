@@ -1,0 +1,89 @@
+```html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>BET Assistant XR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif;padding:24px}
+header{text-align:center;padding:25px 0}
+h1{color:#38d6a5;font-size:30px}
+.subtitle{color:#aab6c8}
+.card{background:#1d2a3d;border-radius:16px;padding:20px;margin:18px 0}
+.status{color:#ffbf69}
+.signal{font-size:23px;font-weight:bold;color:#38d6a5}
+button{border:0;border-radius:10px;padding:13px;background:#38d6a5;color:#101827;font-weight:bold;font-size:16px;margin:5px}
+input{width:100%;padding:12px;border-radius:8px;margin:8px 0}
+small{color:#aab6c8}
+</style>
+</head>
+<body>
+<header>
+<h1>BET Assistant XR</h1>
+<p class="subtitle">Telegram Alert Dashboard</p>
+</header>
+
+<div class="card">
+<h2>Collegamento Telegram</h2>
+<p class="status">● Non ancora collegato</p>
+<small>Bot: S@naliz€r Alert Live</small>
+</div>
+
+<div class="card">
+<h2>Ultimo segnale</h2>
+<p id="signal">In attesa di messaggi</p>
+</div>
+
+<div class="card">
+<h2>Prova riconoscimento</h2>
+<input id="message" placeholder="Inserisci un messaggio di prova">
+<button onclick="analyze()">Analizza messaggio</button>
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h2>Storico segnali</h2>
+<div id="history">Nessun segnale ricevuto</div>
+</div>
+
+<div class="card">
+<h2>Notifiche</h2>
+<label><input type="checkbox" id="vibration" checked> Vibrazione</label>
+<br>
+<label><input type="checkbox" id="sound"> Suono</label>
+</div>
+
+<script>
+function analyze(){
+const msg=document.getElementById('message').value;
+const valid=msg.includes('Banca Exchange PLUS · Money Way');
+let result='';
+
+if(!valid){
+result='Messaggio ignorato';
+}else if(/banca\s*1/i.test(msg)){
+result='PUNTA X + 2';
+}else if(/banca\s*2/i.test(msg)){
+result='PUNTA 1 + X';
+}else{
+result='Messaggio ignorato';
+}
+
+document.getElementById('result').textContent=result;
+
+if(result.startsWith('PUNTA')){
+document.getElementById('signal').textContent=result;
+document.getElementById('history').textContent=
+result+' — '+new Date().toLocaleString('it-IT');
+if(document.getElementById('vibration').checked && navigator.vibrate){
+navigator.vibrate(300);
+}
+}
+}
+</script>
+</body>
+</html>
+```

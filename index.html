@@ -61,14 +61,10 @@ const msg=document.getElementById('message').value;
 const valid=msg.includes('Banca Exchange PLUS · Money Way');
 let result='';
 
-if(!valid){
-result='Messaggio ignorato';
-}else if(/banca\s*1/i.test(msg)){
-result='PUNTA X + 2';
-}else if(/banca\s*2/i.test(msg)){
-result='PUNTA 1 + X';
-}else{
-result='Messaggio ignorato';
+if (msg.includes('Banca Exchange PLUS · Money Way')) {
+  result = msg;
+} else {
+  result = 'Messaggio ignorato';
 }
 
 document.getElementById('result').textContent=result;

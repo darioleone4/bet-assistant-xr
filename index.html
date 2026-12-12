@@ -1,83 +1,387 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>BET Assistant XR</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif;padding:24px}
-header{text-align:center;padding:25px 0}
-h1{color:#38d6a5;font-size:30px}
-.subtitle{color:#aab6c8}
-.card{background:#1d2a3d;border-radius:16px;padding:20px;margin:18px 0}
-.status{color:#ffbf69}
-.signal{font-size:23px;font-weight:bold;color:#38d6a5}
-button{border:0;border-radius:10px;padding:13px;background:#38d6a5;color:#101827;font-weight:bold;font-size:16px;margin:5px}
-input{width:100%;padding:12px;border-radius:8px;margin:8px 0}
-small{color:#aab6c8}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>BET Assistant XR</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #101827;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #63d9a2;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #aab6c8;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: #1d293b;
+      border-radius: 15px;
+      padding: 18px;
+      margin-bottom: 17px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      margin: 13px 0 7px;
+      color: #dce5f1;
+    }
+
+    textarea, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #40516b;
+      border-radius: 9px;
+      background: #101827;
+      color: white;
+      font-size: 16px;
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 10px;
+      background: #36bd83;
+      color: #071b13;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #34445c;
+      color: white;
+    }
+
+    .switch {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+    }
+
+    .switch input {
+      width: 23px;
+      height: 23px;
+      accent-color: #36bd83;
+    }
+
+    .status {
+      padding: 13px;
+      border-radius: 9px;
+      background: #101827;
+      color: #aab6c8;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .signal {
+      border-left: 4px solid #36bd83;
+      padding: 12px;
+      margin-top: 12px;
+      background: #101827;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .muted {
+      color: #aab6c8;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .empty {
+      color: #aab6c8;
+      text-align: center;
+      padding: 10px;
+    }
+  </style>
 </head>
+
 <body>
-<header>
-<h1>BET Assistant XR</h1>
-<p class="subtitle">Telegram Alert Dashboard</p>
-</header>
+<div class="container">
 
-<div class="card">
-<h2>Collegamento Telegram</h2>
-<p class="status">● Non ancora collegato</p>
-<small>Bot: S@naliz€r Alert Live</small>
-</div>
+  <h1>BET Assistant XR</h1>
+  <div class="subtitle">Sistema di riconoscimento e allerta</div>
 
-<div class="card">
-<h2>Ultimo segnale</h2>
-<p id="signal">In attesa di messaggi</p>
-</div>
+  <div class="card">
+    <h2>Frase monitorata</h2>
+    <div class="status">
+      Banca Exchange PLUS · Money Way
+    </div>
+    <p class="muted">
+      Vengono riconosciuti esclusivamente i messaggi
+      che contengono questa frase.
+    </p>
+  </div>
 
-<div class="card">
-<h2>Prova riconoscimento</h2>
-<input id="message" placeholder="Inserisci un messaggio di prova">
-<button onclick="analyze()">Analizza messaggio</button>
-<p id="result"></p>
-</div>
+  <div class="card">
+    <h2>Impostazioni allarme</h2>
 
-<div class="card">
-<h2>Storico segnali</h2>
-<div id="history">Nessun segnale ricevuto</div>
-</div>
+    <div class="switch">
+      <label for="soundEnabled">Suono attivo</label>
+      <input id="soundEnabled" type="checkbox" checked>
+    </div>
 
-<div class="card">
-<h2>Notifiche</h2>
-<label><input type="checkbox" id="vibration" checked> Vibrazione</label>
-<br>
-<label><input type="checkbox" id="sound"> Suono</label>
+    <label for="soundType">Scegli il suono</label>
+    <select id="soundType">
+      <option value="classic">Classico</option>
+      <option value="double">Doppio beep</option>
+      <option value="bell">Campanello</option>
+      <option value="alert">Allerta</option>
+    </select>
+
+    <div class="switch">
+      <label for="vibrationEnabled">Vibrazione attiva</label>
+      <input id="vibrationEnabled" type="checkbox" checked>
+    </div>
+
+    <button id="testAlarm">TEST ALLARME</button>
+
+    <p class="muted">
+      Il suono di prova viene generato dall'app.
+      La vibrazione dipende dal supporto del browser
+      e del dispositivo.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Prova riconoscimento messaggio</h2>
+
+    <label for="message">Inserisci un messaggio di prova</label>
+    <textarea id="message"
+      placeholder="Incolla qui il testo del messaggio..."></textarea>
+
+    <button id="checkMessage">CONTROLLA MESSAGGIO</button>
+
+    <div id="result" class="status" style="margin-top:14px">
+      In attesa di un messaggio di prova.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Storico segnali riconosciuti</h2>
+    <div id="history">
+      <div class="empty">Nessun segnale registrato.</div>
+    </div>
+    <button class="secondary" id="clearHistory">
+      CANCELLA STORICO
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>Collegamento Telegram</h2>
+    <div class="status">
+      Non ancora collegato
+    </div>
+    <p class="muted">
+      Questa versione permette prove manuali.
+      Il collegamento automatico al robot Telegram
+      richiede un servizio backend e notifiche push.
+    </p>
+  </div>
+
 </div>
 
 <script>
-function analyze(){
-const msg=document.getElementById('message').value;
-const valid=msg.includes('Banca Exchange PLUS · Money Way');
-let result='';
+const REQUIRED_TEXT = 'Banca Exchange PLUS · Money Way';
 
-if (msg.includes('Banca Exchange PLUS · Money Way')) {
-  result = msg;
-} else {
-  result = 'Messaggio ignorato';
+const soundEnabled = document.getElementById('soundEnabled');
+const vibrationEnabled = document.getElementById('vibrationEnabled');
+const soundType = document.getElementById('soundType');
+const messageInput = document.getElementById('message');
+const result = document.getElementById('result');
+const historyBox = document.getElementById('history');
+
+let history = [];
+
+try {
+  soundEnabled.checked =
+    localStorage.getItem('soundEnabled') !== 'false';
+
+  vibrationEnabled.checked =
+    localStorage.getItem('vibrationEnabled') !== 'false';
+
+  soundType.value =
+    localStorage.getItem('soundType') || 'classic';
+
+  history = JSON.parse(
+    localStorage.getItem('betHistory') || '[]'
+  );
+} catch (e) {
+  history = [];
 }
 
-document.getElementById('result').textContent=result;
+function saveSettings() {
+  localStorage.setItem('soundEnabled', soundEnabled.checked);
+  localStorage.setItem('vibrationEnabled', vibrationEnabled.checked);
+  localStorage.setItem('soundType', soundType.value);
+}
 
-if(result.startsWith('PUNTA')){
-document.getElementById('signal').textContent=result;
-document.getElementById('history').textContent=
-result+' — '+new Date().toLocaleString('it-IT');
-if(document.getElementById('vibration').checked && navigator.vibrate){
-navigator.vibrate(300);
+soundEnabled.addEventListener('change', saveSettings);
+vibrationEnabled.addEventListener('change', saveSettings);
+soundType.addEventListener('change', saveSettings);
+
+function playSound() {
+  if (!soundEnabled.checked) return;
+
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) {
+    result.textContent = 'Audio non supportato dal browser.';
+    return;
+  }
+
+  const context = new AudioContextClass();
+
+  const patterns = {
+    classic: [660],
+    double: [660, 880],
+    bell: [880, 660],
+    alert: [880, 880, 660]
+  };
+
+  const notes = patterns[soundType.value] || patterns.classic;
+
+  notes.forEach((frequency, index) => {
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+
+    oscillator.type = 'sine';
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.001, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      0.25, context.currentTime + index * 0.3 + 0.02
+    );
+    gain.gain.exponentialRampToValueAtTime(
+      0.001, context.currentTime + index * 0.3 + 0.22
+    );
+
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+
+    oscillator.start(context.currentTime + index * 0.3);
+    oscillator.stop(context.currentTime + index * 0.3 + 0.25);
+  });
+
+  setTimeout(() => context.close(), 1800);
 }
+
+function vibrate() {
+  if (!vibrationEnabled.checked) return;
+
+  if ('vibrate' in navigator) {
+    navigator.vibrate([300, 150, 300]);
+  } else {
+    result.textContent +=
+      ' La vibrazione non è supportata da questo browser.';
+  }
 }
+
+function alarm() {
+  playSound();
+  vibrate();
 }
+
+document.getElementById('testAlarm').addEventListener('click', () => {
+  saveSettings();
+  alarm();
+});
+
+function renderHistory() {
+  historyBox.innerHTML = '';
+
+  if (history.length === 0) {
+    historyBox.innerHTML =
+      '<div class="empty">Nessun segnale registrato.</div>';
+    return;
+  }
+
+  history.forEach(item => {
+    const entry = document.createElement('div');
+    entry.className = 'signal';
+
+    const date = document.createElement('div');
+    date.className = 'muted';
+    date.textContent = item.date;
+
+    const text = document.createElement('div');
+    text.textContent = item.message;
+
+    entry.appendChild(date);
+    entry.appendChild(text);
+    historyBox.appendChild(entry);
+  });
+}
+
+document.getElementById('checkMessage').addEventListener('click', () => {
+  const msg = messageInput.value;
+
+  if (msg.includes(REQUIRED_TEXT)) {
+    result.textContent = 'SEGNALE RICONOSCIUTO!';
+
+    history.unshift({
+      date: new Date().toLocaleString('it-IT'),
+      message: msg
+    });
+
+    history = history.slice(0, 100);
+
+    localStorage.setItem('betHistory', JSON.stringify(history));
+
+    renderHistory();
+    alarm();
+
+  } else {
+    result.textContent = 'Messaggio ignorato: frase non trovata.';
+  }
+});
+
+document.getElementById('clearHistory').addEventListener('click', () => {
+  history = [];
+  localStorage.removeItem('betHistory');
+  renderHistory();
+});
+
+renderHistory();
 </script>
+
 </body>
 </html>
+
